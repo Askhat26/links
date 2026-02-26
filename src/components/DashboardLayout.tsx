@@ -1,3 +1,4 @@
+// src/components/DashboardLayout.tsx
 import { ReactNode } from "react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
@@ -10,11 +11,11 @@ export function DashboardLayout({ children }: { children: ReactNode }) {
         <div className="flex-1 flex flex-col min-w-0">
           <header className="h-14 flex items-center gap-4 border-b border-border px-4 bg-card">
             <SidebarTrigger />
-            <h1 className="text-sm font-medium text-foreground">Creator Dashboard</h1>
+            <h1 className="text-sm font-medium text-foreground">
+              Creator Dashboard
+            </h1>
           </header>
-          <main className="flex-1 p-6 overflow-auto">
-            {children}
-          </main>
+          <main className="flex-1 p-6 overflow-auto">{children}</main>
         </div>
       </div>
     </SidebarProvider>

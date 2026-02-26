@@ -1,16 +1,28 @@
+// src/hooks/use-api-hooks.ts
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  linksApi, analyticsApi, profileApi, appearanceApi,
-  pdfCardApi, notificationsApi, dashboardApi,
-  type LinkItem, type Profile, type AppearanceSettings,
-  type PdfCardSettings, type NotificationPrefs,
+  linksApi,
+  analyticsApi,
+  profileApi,
+  appearanceApi,
+  pdfCardApi,
+  notificationsApi,
+  dashboardApi,
+  type LinkItem,
+  type Profile,
+  type AppearanceSettings,
+  type PdfCardSettings,
+  type NotificationPrefs,
 } from "@/lib/api";
 
 // ═══════════════════════════════════════════
 // DASHBOARD
 // ═══════════════════════════════════════════
 export function useDashboardOverview() {
-  return useQuery({ queryKey: ["dashboard"], queryFn: dashboardApi.overview });
+  return useQuery({
+    queryKey: ["dashboard"],
+    queryFn: dashboardApi.overview,
+  });
 }
 
 // ═══════════════════════════════════════════
@@ -31,7 +43,8 @@ export function useCreateLink() {
 export function useUpdateLink() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...data }: Partial<LinkItem> & { id: string }) => linksApi.update(id, data),
+    mutationFn: ({ id, ...data }: Partial<LinkItem> & { id: string }) =>
+      linksApi.update(id, data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["links"] }),
   });
 }
@@ -87,8 +100,13 @@ export function useUploadAvatar() {
 
 export function useChangePassword() {
   return useMutation({
-    mutationFn: ({ currentPassword, newPassword }: { currentPassword: string; newPassword: string }) =>
-      profileApi.changePassword(currentPassword, newPassword),
+    mutationFn: ({
+      currentPassword,
+      newPassword,
+    }: {
+      currentPassword: string;
+      newPassword: string;
+    }) => profileApi.changePassword(currentPassword, newPassword),
   });
 }
 
@@ -96,13 +114,17 @@ export function useChangePassword() {
 // APPEARANCE
 // ═══════════════════════════════════════════
 export function useAppearance() {
-  return useQuery({ queryKey: ["appearance"], queryFn: appearanceApi.get });
+  return useQuery({
+    queryKey: ["appearance"],
+    queryFn: appearanceApi.get,
+  });
 }
 
 export function useUpdateAppearance() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: Partial<AppearanceSettings>) => appearanceApi.update(data),
+    mutationFn: (data: Partial<AppearanceSettings>) =>
+      appearanceApi.update(data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["appearance"] }),
   });
 }
@@ -134,13 +156,17 @@ export function useUploadCardPhoto() {
 // NOTIFICATIONS
 // ═══════════════════════════════════════════
 export function useNotifications() {
-  return useQuery({ queryKey: ["notifications"], queryFn: notificationsApi.get });
+  return useQuery({
+    queryKey: ["notifications"],
+    queryFn: notificationsApi.get,
+  });
 }
 
 export function useUpdateNotifications() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (data: Partial<NotificationPrefs>) => notificationsApi.update(data),
+    mutationFn: (data: Partial<NotificationPrefs>) =>
+      notificationsApi.update(data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notifications"] }),
   });
 }
